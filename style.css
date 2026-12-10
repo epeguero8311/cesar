@@ -186,7 +186,7 @@ nav{
 #mission .mission-grid{margin-top:3rem}
 #mission .mission-video{margin-top:0}
 .beta-badge{
-  margin-top:2rem;display:inline-flex;align-items:center;gap:0.75rem;
+  align-self:flex-start;margin-top:0.6rem;display:inline-flex;align-items:center;gap:0.75rem;
   background:rgba(139,26,26,0.05);border:1px solid rgba(139,26,26,0.18);
   border-radius:2px;padding:0.68rem 1.15rem;
   font-size:0.77rem;font-weight:500;color:var(--red-deep);letter-spacing:0.04em;
@@ -202,6 +202,15 @@ nav{
 }
 .mission-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .mission-video-caption{margin-top:0.9rem;font-size:0.8rem;line-height:1.7;color:var(--text-muted);font-style:italic}
+/* Vertical (9:16) founder video: red frame, capped width; overrides the desktop
+   bleed rule above so the narrow player is never stretched. */
+.mission-video.mission-video-vertical{width:100%;max-width:260px}
+.mission-video-vframe{background:var(--red);padding:6px;border-radius:10px;box-shadow:0 2px 18px rgba(0,0,0,0.08)}
+.mission-video-vframe iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:5px;background:var(--charcoal)}
+/* Mission page: full-width founders video between the lede and the three cards. */
+.tb-video{margin-top:2rem}
+.tb-video .mission-video-frame{border-radius:3px}
+.tb-video + .tb-grid{margin-top:2rem}
 .mission-right{display:flex;flex-direction:column;gap:1.4rem}
 .pillar{
   padding:1.85rem 2rem;border-left:3px solid var(--red);
@@ -647,6 +656,7 @@ footer{
   }
   .nav-overlay.active{display:block}
   .mission-grid{grid-template-columns:1fr;gap:2.8rem}
+  .mission-video.mission-video-vertical{max-width:360px;margin-left:auto;margin-right:auto}
   .mission-points{grid-template-columns:1fr;gap:1.8rem}
   .apply-grid{grid-template-columns:1fr;gap:3rem}
   .stats-ribbon{gap:2rem;padding:1.2rem 2rem}
