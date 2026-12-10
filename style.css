@@ -191,6 +191,7 @@ nav{
   border-radius:2px;padding:0.68rem 1.15rem;
   font-size:0.77rem;font-weight:500;color:var(--red-deep);letter-spacing:0.04em;
 }
+#mission .beta-badge a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .beta-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:bpulse 2.2s ease-in-out infinite;flex-shrink:0}
 @keyframes bpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.35;transform:scale(0.75)}}
 .mission-video{margin-top:2.3rem}
@@ -631,6 +632,14 @@ footer{
 @media(min-width:1181px){
   .mission-point:first-child{padding-right:6px}
   .mission-video{width:calc(100% + 4rem)}
+  /* Homepage mission section: narrow fixed video column + cards that fill the rest and
+     stretch to the video's height (top of first card = video label, bottom of the
+     badge = bottom of the caption). Desktop only; mobile keeps its stacked layout. */
+  #mission .mission-grid{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:2rem;align-items:stretch}
+  #mission .mission-right{gap:0.875rem}
+  #mission .pillar{flex:1;padding:1.375rem}
+  #mission .pillar p{font-size:0.8125rem;line-height:1.7}
+  #mission .beta-badge{margin-top:0}
 }
 @media(max-width:1180px){
   nav{padding:0 1.5rem}
