@@ -165,6 +165,9 @@ nav{
   display:flex;align-items:center;gap:0.8rem;
 }
 .section-label::after{content:'';width:30px;height:1px;background:var(--red);opacity:0.4}
+/* Small red label without the trailing rule, for sub-headings inside body copy. */
+.tb-sublabel{margin:0.75rem 0 0.9rem}
+.tb-sublabel::after{display:none}
 .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,4.5vw,4.2rem);font-weight:400;color:var(--charcoal);line-height:1.05;letter-spacing:0.03em}
 .section-title.on-dark{color:var(--white)}
 
