@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../style.css?v=20261230j" />
+<link rel="stylesheet" href="../style.css?v=20261231a" />
 </head>
 <body>
 
@@ -63,9 +63,16 @@
       <p class="guides-count">Featured guides covering the 2025–2026 admissions cycle, based on Full Axis's own data and analysis, and continuously updated as new admissions information becomes available (currently, all guides are still being edited).</p>
     </div>
 
-    <div class="guides-grid reveal" id="guides-grid">
+    <div class="guide-tools">
+      <input type="search" id="guideSearch" class="guide-search" placeholder="Search a school" aria-label="Search a school" autocomplete="off" />
+      <div class="guide-filters" id="guideFilters" role="group" aria-label="Filter by type of school"></div>
+    </div>
+    <p class="guide-shown" id="guideShown" aria-live="polite"></p>
+
+    <div class="gc-grid" id="guides-grid">
       <!-- cards injected by JS from guides-data.json -->
     </div>
+    <p class="guide-none" id="guideNone" hidden>No guide for that search yet. Ask your mentor for the school-specific breakdown.</p>
 
   </div>
 </section>
@@ -163,36 +170,66 @@
 .guide-card .guide-stat-row + .guide-stat-row{margin-top:0.4rem}
 </style>
 
-<script src="../main.js?v=20261230j"></script>
+<script src="../main.js?v=20261231a"></script>
 <script>
 (async function () {
   const grid = document.getElementById('guides-grid');
+  const search = document.getElementById('guideSearch');
+  const bar = document.getElementById('guideFilters');
+  const shown = document.getElementById('guideShown');
+  const none = document.getElementById('guideNone');
+
+  // Add a new school's slug to the right list. Anything not listed shows as a private university.
+  const IVY = 'harvard yale princeton columbia penn brown dartmouth cornell'.split(' ');
+  const LAC = 'harvey-mudd williams amherst pomona swarthmore wellesley bowdoin claremont-mckenna middlebury barnard wesleyan carleton davidson washington-and-lee grinnell hamilton colby smith bates reed'.split(' ');
+  const UC = 'uc-berkeley ucla ucsd'.split(' ');
+  const PUB = 'michigan uva ut-austin unc georgia-tech uiuc purdue william-and-mary university-of-florida university-of-washington'.split(' ');
+  const FILTERS = [['all', 'All'], ['ivy', 'Ivy League'], ['private', 'Private universities'], ['lac', 'Liberal arts colleges'], ['uc', 'UC schools'], ['public', 'Public universities']];
+
+  const kind = slug => LAC.includes(slug) ? 'lac' : UC.includes(slug) ? 'uc' : PUB.includes(slug) ? 'public' : 'private';
+  const groups = slug => IVY.includes(slug) ? ['all', 'private', 'ivy'] : ['all', kind(slug)];
+  const label = slug => IVY.includes(slug) ? 'Ivy League · Private' : { lac: 'Liberal arts college', uc: 'University of California', public: 'Public university', private: 'Private university' }[kind(slug)];
+  const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
   try {
     const res = await fetch('guides-data.json');
-    const data = await res.json();
-
-    const cardsHtml = Object.values(data).map(school => `
-      <a href="${encodeURIComponent(school.slug)}.html" class="guide-card">
-        <div class="guide-crest">${school.crest}</div>
-        <h3>${school.name}</h3>
-        <div class="guide-stat-row">
-          <div class="guide-stat">First-Year Rate<strong>${school.firstYear.rate}</strong></div>
-          <div class="guide-stat">Decision<strong>${school.firstYear.decisionsReleased}</strong></div>
+    const data = Object.values(await res.json());
+    grid.innerHTML = data.map(s => `
+      <a href="${encodeURIComponent(s.slug)}.html" class="gc">
+        <h3>${s.name}</h3>
+        <span class="gc-type">${label(s.slug)}</span>
+        <div class="gc-rates">
+          <div>First-year rate<strong>${s.firstYear.rate}</strong></div>
+          <div>Transfer rate<strong>${s.transfer.rate}</strong></div>
         </div>
-        <div class="guide-stat-row">
-          <div class="guide-stat">Transfer Rate<strong>${school.transfer.rate}</strong></div>
-          <div class="guide-stat">Decision<strong>${school.transfer.decisionsReleased}</strong></div>
-        </div>
-        <p>${school.blurb}</p>
-      </a>
-    `).join('');
+      </a>`).join('');
+    const cards = [...grid.children];
+    const ALIAS = { penn: 'upenn', 'uc-berkeley': 'cal', washu: 'wustl', uva: 'virginia' };
+    const text = data.map(s => ' ' + plain(`${s.name} ${s.crest} ${s.slug.replace(/-/g, ' ')} ${ALIAS[s.slug] || ''}`).replace(/-/g, ' '));
+    let active = 'all';
 
-    grid.innerHTML = cardsHtml + `
-      <div class="guide-card-more">
-        More guides — new schools not yet listed above are on deck. Ask your mentor for the school-specific breakdown in the meantime.
-      </div>
-    `;
-    grid.classList.add('in');
+    function draw() {
+      const q = plain(search.value.trim()).replace(/-/g, ' ');
+      let n = 0;
+      cards.forEach((c, i) => {
+        const on = groups(data[i].slug).includes(active) && (!q || text[i].includes(' ' + q));
+        c.hidden = !on;
+        if (on) n++;
+      });
+      shown.textContent = `Showing ${n} of ${data.length} guides`;
+      none.hidden = n > 0;
+    }
+
+    bar.innerHTML = FILTERS.map(([key, name]) => `<button type="button" data-key="${key}" aria-pressed="${key === active}">${name}<span>${data.filter(s => groups(s.slug).includes(key)).length}</span></button>`).join('');
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      active = b.dataset.key;
+      [...bar.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      draw();
+    });
+    search.addEventListener('input', draw);
+    draw();
   } catch (err) {
     console.error('Failed to load guides data:', err);
     grid.innerHTML = '<p>Guides are temporarily unavailable — please check back shortly.</p>';

@@ -92,12 +92,17 @@ def build_section(label, s, school_name):
       <h2>Requirements &amp; Deadlines</h2>
       <ul>{list_items(s['requirements'])}</ul>
 
-      <div class="mentor-tie-in">
-        <p><strong>Disclaimer:</strong> {esc_text(s['mentor']['text'])}</p>
-      </div>
+      {mentor_block(s['mentor']['text'])}
 
       <p class="data-note">{esc_text(s['dataNote'])}</p>
     """
+
+
+def mentor_block(text):
+    if 'does not have' in text:
+        who = 'a first-year' if 'first-year mentor' in text else 'a transfer'
+        return f'<p class="mentor-note">We don\'t have {who} mentor from this school yet. We\'ll match you with our closest one.</p>'
+    return f'<div class="mentor-tie-in">\n        <p><strong>Disclaimer:</strong> {esc_text(text)}</p>\n      </div>'
 
 
 PAGE_TEMPLATE = """<!DOCTYPE html>
@@ -120,7 +125,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../style.css?v=20261230j" />
+<link rel="stylesheet" href="../style.css?v=20261231a" />
 </head>
 <body>
 
@@ -264,7 +269,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 .guide-section-divider{{border:none;border-top:1px solid rgba(255,255,255,0.12);margin:3rem 0}}
 </style>
 
-<script src="../main.js?v=20261230j"></script>
+<script src="../main.js?v=20261231a"></script>
 </body>
 </html>
 """
