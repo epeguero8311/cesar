@@ -1059,3 +1059,49 @@ html,body{overflow-x:clip}
 .why-row p+p{margin-top:1.1rem}
 .why-compare.tb-compare{margin:0 0 2.8rem}
 @media(max-width:800px){.partner-card,.why-row,.join ul{grid-template-columns:1fr}.partner-card{padding:1.8rem 1.4rem;gap:1.6rem}.why-row{gap:1rem;padding:2rem 0}}
+
+/* ─── WHY NOT 30K V5 ────────────────────────────── */
+.why-head{text-align:center}
+.why-head .section-label{justify-content:center}
+.why-head .section-title{margin-left:auto;margin-right:auto}
+.why-lead{max-width:760px;margin:2rem auto 0;text-align:center}
+.why-lead p{font-size:1.04rem;line-height:1.8;color:var(--text-body)}
+.why-lead p+p{margin-top:1rem}
+.why-compare.tb-compare{margin:3rem 0 0}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start;margin-top:1.2rem}
+.why-card{background:var(--white);border:1px solid var(--bdr-stone);border-top:3px solid var(--red);border-radius:10px;padding:2rem 1.8rem}
+.why-card h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;letter-spacing:0.04em;line-height:1.15;color:var(--charcoal)}
+.why-card p{font-size:0.95rem;line-height:1.8;color:var(--text-body);margin-top:0.8rem}
+.why-card summary{cursor:pointer;list-style:none;margin-top:1.1rem;font-weight:600;font-size:0.88rem;color:var(--red)}
+.why-card summary::-webkit-details-marker{display:none}
+.why-card summary::after{content:' +'}
+.why-card details[open] summary::after{content:' \2212'}
+.why-card summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:800px){.why-grid{grid-template-columns:1fr}.why-card{padding:1.6rem 1.3rem}}
+
+/* ─── GUIDE CARDS V6 ────────────────────────────── */
+.gc-grid{grid-auto-rows:1fr}
+.gc-rates{min-height:5rem;align-content:start}
+.gc-rates small{display:block;font-size:0.72rem;line-height:1.35;color:var(--text-muted)}
+.guides-dark .gc.alt{background:var(--red);border-top-color:var(--white);color:var(--white)}
+.guides-dark .gc.alt .gc-type,.guides-dark .gc.alt .gc-rates div,.guides-dark .gc.alt small{color:rgba(255,255,255,0.82)}
+.guides-dark .gc.alt strong{color:var(--white)}
+.guides-dark .gc.alt .gc-rates{border-top-color:rgba(255,255,255,0.28)}
+@media(max-width:580px){.gc-grid{grid-auto-rows:auto}.gc-rates{min-height:0}}
+
+/* ─── WHY COLOURS V7 ────────────────────────────── */
+.tb-section.alt:has(.why-head){background:#F7F2EB}
+.why-compare .tb-compare-card{border-radius:10px;border-color:#E8DFD3}
+.why-compare .tb-compare-card:not(.dark) h3,.why-compare .tb-compare-card:not(.dark) li{color:#6F6862}
+.why-compare .tb-compare-card:not(.dark) li::before{content:'\00d7';color:#A39A90;font-size:1rem}
+.why-compare .tb-compare-card.dark{background:linear-gradient(145deg,#9E2222,#751414);border-color:#8B1A1A;box-shadow:0 18px 40px rgba(139,26,26,0.22)}
+.why-compare .tb-compare-card.dark h3{color:#fff}
+.why-compare .tb-compare-card.dark li{color:rgba(255,255,255,0.94)}
+.why-compare .tb-compare-card.dark li::before{content:'\2713';color:#fff}
+.why-card{border-color:#E8DFD3;border-top-color:var(--red)}
+.why-card:nth-child(2),.why-card:nth-child(3){background:var(--charcoal);border-color:var(--charcoal)}
+.why-card:nth-child(2) h3,.why-card:nth-child(3) h3{color:#fff}
+.why-card:nth-child(2) p,.why-card:nth-child(3) p{color:rgba(255,255,255,0.84)}
+.why-card:nth-child(2) summary,.why-card:nth-child(3) summary{color:#F0B4AE}
+.why-card:nth-child(2) summary:focus-visible,.why-card:nth-child(3) summary:focus-visible{outline-color:#fff}
+@media(max-width:800px){.why-card:nth-child(3){background:var(--white);border-color:#E8DFD3;border-top-color:var(--red)}.why-card:nth-child(3) h3{color:var(--charcoal)}.why-card:nth-child(3) p{color:var(--text-body)}.why-card:nth-child(3) summary{color:var(--red)}.why-card:nth-child(4){background:var(--charcoal);border-color:var(--charcoal)}.why-card:nth-child(4) h3{color:#fff}.why-card:nth-child(4) p{color:rgba(255,255,255,0.84)}.why-card:nth-child(4) summary{color:#F0B4AE}}
