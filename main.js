@@ -56,3 +56,57 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   });
   pop.addEventListener('close', () => document.documentElement.classList.remove('pop-open'));
 })();
+
+// ─── PRICING: tabs and plan pop-up ─────────────────
+(function () {
+  const tabs = [...document.querySelectorAll('.price-tabs [role="tab"]')];
+  if (!tabs.length) return;
+  document.documentElement.classList.add('js-tabs');
+  const panelOf = t => document.getElementById(t.getAttribute('aria-controls'));
+  function show(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panelOf(t).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      show(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  // links such as fullaxiscc.com/#high-school open the right tab
+  function fromHash(scroll) {
+    const t = tabs.find(x => '#' + x.getAttribute('aria-controls') === location.hash);
+    if (t) { show(t); if (scroll) document.querySelector('.price-tabs').scrollIntoView({ block: 'center' }); }
+    return t;
+  }
+  show(tabs[0]);
+  fromHash(true);
+  window.addEventListener('hashchange', () => fromHash(true));
+  // clicking the same in-page link again doesn't change the hash, so catch that click too
+  document.querySelectorAll('.price-panel a[href^="#"]').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) fromHash(true); }));
+
+  if (!window.HTMLDialogElement) return;
+  const pop = document.createElement('dialog');
+  pop.className = 'plan-pop';
+  document.body.appendChild(pop);
+  document.querySelectorAll('.plan-more').forEach(btn => btn.addEventListener('click', () => {
+    const plan = btn.closest('.plan');
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'team-pop-close'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
+    pop.replaceChildren(x, ...['.plan-name', '.plan-price', '.plan-term', '.plan-full'].map(s => plan.querySelector(s).cloneNode(true)));
+    pop.setAttribute('aria-label', plan.querySelector('.plan-name').textContent + ' plan details');
+    document.documentElement.classList.add('pop-open');
+    pop.showModal();
+    pop.scrollTop = 0;
+  }));
+  pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('.team-pop-close, .plan-cta')) pop.close(); });
+  pop.addEventListener('close', () => document.documentElement.classList.remove('pop-open'));
+})();

@@ -51,7 +51,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=20261230b" />
+<link rel="stylesheet" href="style.css?v=20261230c" />
 </head>
 <body>
  
@@ -354,16 +354,147 @@
 <!-- PRICING -->
 <section id="pricing">
   <div class="section-inner">
-    <div class="pricing-hd reveal">
+    <div class="pricing-hd">
       <div class="section-label">Fee Structure</div>
       <h2 class="section-title">Transparent pricing.<br />Unmatched access.</h2>
-      <div class="pricing-beta-block">Transfer Axis is enrolling now, and we strongly recommend getting started as soon as possible to maximize your potential as an applicant. We offer two kinds of support: 1:1 mentorship from first planning to final submission, and essay review right before your applications are due. Whether your student is just starting to plan or finishing essays, there's a plan built for where they are right now, and every one starts with a free consultation.</div>
-      <div class="consult-note consult-note-dark"><strong>✦ Refer &amp; Earn:</strong> Know someone who'd be a great fit for Full Axis? Or are you a current client looking for ways to lower your own price? Referrals are unlimited and open to clients and non-clients alike, with no cap on how many discounts you can stack, and current clients can even turn it into a source of side income. It's also a great way to get involved with Full Axis if you're not a client yourself. <strong><em>Reach out to cesar@fullaxiscc.com or bring it up during your free consultation to learn more!</em></strong></div>
+      <p class="pricing-lead">Tell us where you are, and we'll show you what fits. Every option starts with a free consultation.</p>
     </div>
- 
-    <!-- LIMITED-TIME PACKAGES — update the badge date and card each time the special changes -->
-    <h3 class="axis-heading">Limited-Time Packages</h3>
-    <p class="axis-desc">We release new limited-time packages throughout the year, each built around upcoming application deadlines. Nothing is running right now, so check back soon for our next special, or email cesar@fullaxiscc.com to hear first.</p>
+
+    <div class="price-tabs" role="tablist" aria-label="Choose your situation">
+      <button type="button" role="tab" id="tab-transfer" aria-controls="transfer" aria-selected="true">I'm transferring<span>Transfer Axis · from $250/mo</span></button>
+      <button type="button" role="tab" id="tab-high-school" aria-controls="high-school" aria-selected="false" tabindex="-1">I'm in high school<span>High School Axis · $225/mo</span></button>
+      <button type="button" role="tab" id="tab-essays" aria-controls="essays" aria-selected="false" tabindex="-1">I just need essay help<span>Review Axis · from $75</span></button>
+    </div>
+
+    <!-- TRANSFER -->
+    <div class="price-panel" role="tabpanel" id="transfer" aria-labelledby="tab-transfer">
+      <p class="panel-desc">Intensive, mentor-led support for students targeting highly selective transfer admissions. Every plan includes the same mentoring. What changes is how many schools we review essays for.</p>
+      <div class="plan-grid">
+          <div class="plan">
+            
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">$250<span>/mo</span></div>
+            <div class="plan-term">6 months · $1,500 total</div>
+            <div class="plan-key">Essay review for up to <strong>3 schools</strong></div>
+            <button type="button" class="plan-more">See details</button>
+            <div class="plan-full">
+              <h4>Everything in Starter</h4>
+              <ul class="inc-list"><li>Essay review for up to 3 schools</li><li>Paired mentor throughout the application process</li><li>Guaranteed monthly meetings</li><li>Personalized guidance tailored to your profile</li><li>Research outreach &amp; cold emailing help</li><li>Internship discovery strategy</li><li>Independent projects aligned with your interests</li><li>School-specific materials (e.g. Brown's Video Essay)</li><li>Free initial consultation</li></ul>
+              <h4>How billing works</h4>
+              <p>Starter is a 6-month commitment at $250 a month, $1,500 in total. Need more time? Add one month at a time, in writing, at the same $250 a month.</p>
+              <a href="#apply" class="plan-cta">Start with a free consultation</a>
+            </div>
+          </div>
+          <div class="plan plan-top">
+            <div class="plan-flag">Most Popular</div>
+            <div class="plan-name">Founders</div>
+            <div class="plan-price">$300<span>/mo</span></div>
+            <div class="plan-term">6 months · $1,800 total</div>
+            <div class="plan-key">Essay review for up to <strong>5 schools</strong></div>
+            <button type="button" class="plan-more">See details</button>
+            <div class="plan-full">
+              <h4>Everything in Founders</h4>
+              <ul class="inc-list"><li>Essay review for up to 5 schools</li><li>Paired mentor throughout the application process</li><li>Guaranteed monthly meetings</li><li>Personalized guidance tailored to your profile</li><li>Research outreach &amp; cold emailing help</li><li>Internship discovery strategy</li><li>Independent projects aligned with your interests</li><li>School-specific materials (e.g. Brown's Video Essay)</li><li>Free initial consultation</li></ul>
+              <h4>How billing works</h4>
+              <p>Founders is a 6-month commitment at $300 a month, $1,800 in total. Need more time? Add one month at a time, in writing, at the same $300 a month.</p>
+              <a href="#apply" class="plan-cta">Start with a free consultation</a>
+            </div>
+          </div>
+          <div class="plan">
+            
+            <div class="plan-name">Advanced</div>
+            <div class="plan-price">$400<span>/mo</span></div>
+            <div class="plan-term">6 months · $2,400 total</div>
+            <div class="plan-key">Essay review for up to <strong>7 schools</strong></div>
+            <button type="button" class="plan-more">See details</button>
+            <div class="plan-full">
+              <h4>Everything in Advanced</h4>
+              <ul class="inc-list"><li>Essay review for up to 7 schools</li><li>Paired mentor throughout the application process</li><li>Guaranteed monthly meetings</li><li>Personalized guidance tailored to your profile</li><li>Research outreach &amp; cold emailing help</li><li>Internship discovery strategy</li><li>Independent projects aligned with your interests</li><li>School-specific materials (e.g. Brown's Video Essay)</li><li>Free initial consultation</li></ul>
+              <h4>How billing works</h4>
+              <p>Advanced is a 6-month commitment at $400 a month, $2,400 in total. Need more time? Add one month at a time, in writing, at the same $400 a month.</p>
+              <a href="#apply" class="plan-cta">Start with a free consultation</a>
+            </div>
+          </div>
+          <div class="plan">
+            
+            <div class="plan-name">Premium</div>
+            <div class="plan-price">$500<span>/mo</span></div>
+            <div class="plan-term">6 months · $3,000 total</div>
+            <div class="plan-key">Essay review for up to <strong>12 schools</strong></div>
+            <button type="button" class="plan-more">See details</button>
+            <div class="plan-full">
+              <h4>Everything in Premium</h4>
+              <ul class="inc-list"><li>Essay review for up to 12 schools</li><li>Paired mentor throughout the application process</li><li>Guaranteed monthly meetings</li><li>Personalized guidance tailored to your profile</li><li>Research outreach &amp; cold emailing help</li><li>Internship discovery strategy</li><li>Independent projects aligned with your interests</li><li>School-specific materials (e.g. Brown's Video Essay)</li><li>Free initial consultation</li></ul>
+              <h4>How billing works</h4>
+              <p>Premium is a 6-month commitment at $500 a month, $3,000 in total. Need more time? Add one month at a time, in writing, at the same $500 a month.</p>
+              <a href="#apply" class="plan-cta">Start with a free consultation</a>
+            </div>
+          </div>
+      </div>
+      <p class="panel-terms"><strong>Every Transfer plan is a 6-month commitment, billed monthly.</strong> Need more time? Add one month at a time, in writing, at your plan's monthly rate.</p>
+      <div class="inc-box"><h3>Every plan includes</h3><ul class="inc-list"><li>Paired mentor throughout the application process</li><li>Guaranteed monthly meetings</li><li>Personalized guidance tailored to your profile</li><li>Research outreach &amp; cold emailing help</li><li>Internship discovery strategy</li><li>Independent projects aligned with your interests</li><li>School-specific materials (e.g. Brown's Video Essay)</li><li>Free initial consultation</li></ul></div>
+    </div>
+
+    <!-- HIGH SCHOOL -->
+    <div class="price-panel" role="tabpanel" id="high-school" aria-labelledby="tab-high-school">
+      <p class="panel-desc">The High School Axis is a long-term, mentor-led program for students who want to build toward selective admissions from the start. We help you plan courses, summers, and real projects over several years, with a clear blueprint for the application year.</p>
+      <div class="plan-wide">
+        <div class="plan plan-top">
+          <div class="plan-name">Annual Plan</div>
+          <div class="plan-price">$225<span>/mo</span></div>
+          <div class="plan-term">12-month term · $2,700 per year</div>
+          <div class="plan-key">Essay support for up to <strong>5 schools</strong> in your application year</div>
+          <a href="#apply" class="plan-cta">Start with a free consultation</a>
+        </div>
+        <div class="inc-box"><h3>What's included</h3><ul class="inc-list"><li>Paired mentor throughout the plan</li><li>Guaranteed monthly meetings</li><li>Personalized guidance tailored to your profile</li><li>Course, summer, and extracurricular strategy</li><li>Summer program planning</li><li>Research outreach &amp; cold emailing help</li><li>Internship discovery strategy</li><li>Independent projects aligned with your interests</li><li>Personal statement and supplementals for up to 5 schools (up to 12 essays)</li><li>Free initial consultation</li></ul></div>
+      </div>
+      <p class="panel-terms"><strong>Who can join:</strong> enrollment opens the summer after freshman year and runs through the start of the summer before junior year. Plans run in 12-month terms from your start date. Younger families can book a free consultation anytime to plan ahead.</p>
+      <p class="panel-terms"><strong>Extra essays:</strong> $40 for each additional supplemental (member rate), or $25 if it's under 100 words.</p>
+      <p class="panel-terms"><strong>Already a junior or senior?</strong> <a href="#essays">See essay help</a>, or book a free consultation and we'll point you in the right direction.</p>
+    </div>
+
+    <!-- ESSAYS -->
+    <div class="price-panel" role="tabpanel" id="essays" aria-labelledby="tab-essays">
+      <p class="panel-desc">Focused essay feedback before you submit, plus last-minute guidance on realistic ways to strengthen your overall application. One-time price, no commitment.</p>
+      <div class="plan-grid plan-two">
+        <div class="plan">
+          <div class="plan-name">High Schoolers</div>
+          <div class="plan-price">$125</div>
+          <div class="plan-term">One-time</div>
+          <div class="plan-key">Your <strong>personal statement</strong>, or <strong>two supplemental essays</strong>, with editing &amp; recommendations</div>
+          <a href="#apply" class="plan-cta">Start with a free consultation</a>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Transfers</div>
+          <div class="plan-price">$75</div>
+          <div class="plan-term">One-time</div>
+          <div class="plan-key"><strong>One supplemental essay</strong> with editing &amp; recommendations</div>
+          <a href="#apply" class="plan-cta">Start with a free consultation</a>
+        </div>
+      </div>
+      <p class="panel-terms"><strong>Extra essays:</strong> $50 for each additional supplemental, or $25 if it's under 100 words.</p>
+    </div>
+
+    <!-- WAYS TO SAVE -->
+    <h3 class="save-title">Ways to save</h3>
+    <div class="save-grid">
+      <div class="save-card">
+        <h4>First-gen or low-income?</h4>
+        <p>FGLI students may qualify for one-third off any plan or essay package.</p>
+        <a href="fellowship.html#access">See the FGLI Program</a>
+      </div>
+      <!-- LIMITED-TIME PACKAGES: when a special is running, swap this card's text for the deal and its end date. Last special is saved below. -->
+      <div class="save-card">
+        <h4>Limited-time packages</h4>
+        <p>Nothing running right now. Check back soon, since new ones launch around big deadlines.</p>
+        <a href="mailto:cesar@fullaxiscc.com?subject=Tell%20me%20about%20the%20next%20special">Email me when one starts</a>
+      </div>
+      <div class="save-card">
+        <h4>Refer &amp; Earn</h4>
+        <p>Know a student who'd be a great fit? Send them our way and earn for it, client or not.</p>
+        <a href="mailto:cesar@fullaxiscc.com?subject=Refer%20%26%20Earn">Ask how it works</a>
+      </div>
+    </div>
     <!-- Previous special, kept for reuse (restore the card, update the badge date and copy):
     <div class="rev-grid reveal" style="grid-template-columns:1fr;max-width:560px">
       <div class="rev-card">
@@ -384,165 +515,6 @@
       </div>
     </div>
     -->
-
-    <h3 class="axis-heading">Transfer Axis</h3>
-    <p class="axis-desc">The Transfer Axis is an intensive, mentor-led program for students targeting highly selective transfer admissions. We go beyond application polish, helping you build a cohesive academic and extracurricular direction aligned with top-tier expectations—and a clear blueprint for long-term success.</p>
-    <div class="pkg-grid reveal">
-      <div class="pkg">
-        <div class="pkg-name">Starter</div>
-        <div class="rev-price price-mo">$250<span class="price-unit">/mo</span></div><div class="price-term">6 months · $1,500 total</div>
-        <ul class="pkg-feats">
-          <li class="pkg-feat">Paired mentor throughout application process</li>
-          <li class="pkg-feat">Guaranteed monthly meetings</li>
-          <li class="pkg-feat">
-            Help with EC development
-            <ul class="pkg-subfeats">
-              <li class="pkg-subfeat">Personalized guidance tailored to your profile</li>
-              <li class="pkg-subfeat">Research outreach &amp; cold emailing help</li>
-              <li class="pkg-subfeat">Internship discovery strategy</li>
-              <li class="pkg-subfeat">Independent projects aligned with your interests</li>
-              <li class="pkg-subfeat">School-specific materials (e.g. Brown's Video Essay)</li>
-            </ul>
-          </li>
-          <li class="pkg-feat">Essay review for up to 3 schools</li>
-        </ul>
-        <div class="consult-note">✦ Free initial consultation included</div>
-      </div>
-      <div class="pkg featured">
-        <div class="pkg-badge">Most Popular</div>
-        <div class="pkg-name">Founders</div>
-        <div class="rev-price price-mo">$300<span class="price-unit">/mo</span></div><div class="price-term">6 months · $1,800 total</div>
-        <ul class="pkg-feats">
-          <li class="pkg-feat">Paired mentor throughout application process</li>
-          <li class="pkg-feat">Guaranteed monthly meetings</li>
-          <li class="pkg-feat">
-            Help with EC development
-            <ul class="pkg-subfeats">
-              <li class="pkg-subfeat">Personalized guidance tailored to your profile</li>
-              <li class="pkg-subfeat">Research outreach &amp; cold emailing help</li>
-              <li class="pkg-subfeat">Internship discovery strategy</li>
-              <li class="pkg-subfeat">Independent projects aligned with your interests</li>
-              <li class="pkg-subfeat">School-specific materials (e.g. Brown's Video Essay)</li>
-            </ul>
-          </li>
-          <li class="pkg-feat">Essay review for up to 5 schools</li>
-        </ul>
-        <div class="consult-note">✦ Free initial consultation included</div>
-      </div>
-      <div class="pkg">
-        <div class="pkg-name">Advanced</div>
-        <div class="rev-price price-mo">$400<span class="price-unit">/mo</span></div><div class="price-term">6 months · $2,400 total</div>
-        <ul class="pkg-feats">
-          <li class="pkg-feat">Paired mentor throughout application process</li>
-          <li class="pkg-feat">Guaranteed monthly meetings</li>
-          <li class="pkg-feat">
-            Help with EC development
-            <ul class="pkg-subfeats">
-              <li class="pkg-subfeat">Personalized guidance tailored to your profile</li>
-              <li class="pkg-subfeat">Research outreach &amp; cold emailing help</li>
-              <li class="pkg-subfeat">Internship discovery strategy</li>
-              <li class="pkg-subfeat">Independent projects aligned with your interests</li>
-              <li class="pkg-subfeat">School-specific materials (e.g. Brown's Video Essay)</li>
-            </ul>
-          </li>
-          <li class="pkg-feat">Essay review for up to 7 schools</li>
-        </ul>
-        <div class="consult-note">✦ Free initial consultation included</div>
-      </div>
-      <div class="pkg">
-        <div class="pkg-name">Premium</div>
-        <div class="rev-price price-mo">$500<span class="price-unit">/mo</span></div><div class="price-term">6 months · $3,000 total</div>
-        <ul class="pkg-feats">
-          <li class="pkg-feat">Paired mentor throughout application process</li>
-          <li class="pkg-feat">Guaranteed monthly meetings</li>
-          <li class="pkg-feat">
-            Help with EC development
-            <ul class="pkg-subfeats">
-              <li class="pkg-subfeat">Personalized guidance tailored to your profile</li>
-              <li class="pkg-subfeat">Research outreach &amp; cold emailing help</li>
-              <li class="pkg-subfeat">Internship discovery strategy</li>
-              <li class="pkg-subfeat">Independent projects aligned with your interests</li>
-              <li class="pkg-subfeat">School-specific materials (e.g. Brown's Video Essay)</li>
-            </ul>
-          </li>
-          <li class="pkg-feat">Essay review for up to 12 schools</li>
-        </ul>
-        <div class="consult-note">✦ Free initial consultation included</div>
-      </div>
-    </div>
-    <p class="price-note">Each Transfer Axis plan is a 6-month commitment, billed monthly. Need more time? Add one month at a time, in writing, at your plan's monthly rate.</p>
-
-    <div class="pricing-beta-block" style="margin-top:1.5rem; text-align:center;">
-FGLI applicants may qualify for reduced rates. See our <a href="fellowship.html#access" style="text-decoration:underline;">FGLI Program</a>.
-</div>
- 
-    <h3 class="axis-heading" style="margin-top:4.5rem">High School Axis</h3>
-    <p class="axis-desc">The High School Axis is a long-term, mentor-led program for students who want to build toward selective admissions from the start. We go beyond last-minute polish, helping you plan courses, summers, and real projects over several years, with a clear blueprint for the application year. Enrollment opens the summer after freshman year and runs through the start of the summer before junior year, following your school calendar. Plans run in 12-month terms from your start date, and younger families can book a free consultation anytime to plan ahead.</p>
-    <div class="pkg-grid reveal" style="grid-template-columns:1fr;max-width:560px">
-      <div class="pkg">
-        <div class="pkg-name">Annual Plan</div>
-        <div class="rev-price price-mo">$225<span class="price-unit">/mo</span></div><div class="price-term">12-month term · $2,700 per year</div>
-        <ul class="pkg-feats">
-          <li class="pkg-feat">Paired mentor throughout the plan</li>
-          <li class="pkg-feat">Guaranteed monthly meetings</li>
-          <li class="pkg-feat">
-            Course, summer, and extracurricular strategy
-            <ul class="pkg-subfeats">
-              <li class="pkg-subfeat">Personalized guidance tailored to your profile</li>
-              <li class="pkg-subfeat">Research outreach &amp; cold emailing help</li>
-              <li class="pkg-subfeat">Internship discovery strategy</li>
-              <li class="pkg-subfeat">Independent projects aligned with your interests</li>
-              <li class="pkg-subfeat">Summer program planning</li>
-            </ul>
-          </li>
-          <li class="pkg-feat">Application-year essay support: personal statement and supplementals for up to 5 schools (up to 12 essays included)</li>
-        </ul>
-        <div class="consult-note">✦ Free initial consultation included</div>
-        <div class="rev-addons">
-          <div class="addon"><strong>+ $40</strong>&nbsp;each additional supplemental essay (member rate)</div>
-          <div class="addon"><strong>+ $25</strong>&nbsp;essays under 100 words</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pricing-beta-block" style="margin-top:1.5rem; text-align:center;">
-FGLI applicants may qualify for reduced rates. See our <a href="fellowship.html#access" style="text-decoration:underline;">FGLI Program</a>.
-</div>
-
-    <h3 class="axis-heading" style="margin-top:4.5rem">Review Axis</h3>
-    <p class="axis-desc">The Review Axis is a focused essay review service for students who want expert guidance on the writing portion of their application before submission. This tier combines in-depth essay feedback with strategic last-minute guidance on both your writing and realistic opportunities to strengthen your overall application before deadlines.</p>
-    <div class="rev-grid reveal">
-      <div class="rev-card">
-        <div class="rev-card-title">High Schoolers — Essay Only</div>
-        <div class="rev-price">$125</div>
-        <ul class="rev-feats">
-          <li class="rev-feat">Personal statement + editing &amp; recommendations</li>
-          <li class="rev-or">— or —</li>
-          <li class="rev-feat">Two supplemental essays + editing &amp; recommendations</li>
-        </ul>
-        <div class="consult-note">✦ Free initial consultation included</div>
-        <div class="rev-addons">
-          <div class="addon"><strong>+ $50</strong>&nbsp;each additional supplemental essay</div>
-          <div class="addon"><strong>+ $25</strong>&nbsp;essays under 100 words</div>
-        </div>
-      </div>
-      <div class="rev-card">
-        <div class="rev-card-title">Transfers — Essay Only</div>
-        <div class="rev-price">$75</div>
-        <ul class="rev-feats">
-          <li class="rev-feat">Single supplemental essay + editing &amp; recommendations</li>
-        </ul>
-        <div class="consult-note">✦ Free initial consultation included</div>
-        <div class="rev-addons">
-          <div class="addon"><strong>+ $50</strong>&nbsp;each additional supplemental essay</div>
-          <div class="addon"><strong>+ $25</strong>&nbsp;essays under 100 words</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pricing-beta-block" style="margin-top:1.5rem; text-align:center;">
-FGLI applicants may qualify for reduced rates. See our <a href="fellowship.html#access" style="text-decoration:underline;">FGLI Program</a>.
-</div>
   </div>
 </section>
 
@@ -620,6 +592,6 @@ FGLI applicants may qualify for reduced rates. See our <a href="fellowship.html#
 @media(max-width:580px){.ft-right{align-items:center}}
 </style>
  
-<script src="main.js?v=20261230b"></script>
+<script src="main.js?v=20261230c"></script>
 </body>
 </html>

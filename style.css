@@ -753,3 +753,91 @@ html.pop-open{overflow:hidden}
   .team-pop-body{max-height:none;overflow:visible;padding:1.6rem 1.5rem 2rem}
 }
 @media(prefers-reduced-motion:reduce){.team-pop[open],.team-pop::backdrop{animation:none}}
+
+/* ─── PRICING: tabs, plan cards, plan pop-up ───── */
+.pricing-lead{font-size:1rem;line-height:1.7;color:var(--text-body);max-width:560px;margin-top:1rem}
+.price-tabs{display:none}
+.js-tabs .price-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem;margin:2.2rem 0 1.8rem}
+.price-tabs button{
+  font:600 1rem/1.3 'Poppins',sans-serif;text-align:left;cursor:pointer;padding:1.05rem 1.3rem;
+  background:var(--white);color:var(--charcoal);border:1px solid var(--bdr-stone);border-radius:6px;transition:background 0.2s,border-color 0.2s,color 0.2s;
+}
+.price-tabs button span{display:block;margin-top:0.2rem;font-size:0.78rem;font-weight:400;color:var(--text-muted)}
+.price-tabs button:hover{border-color:var(--red)}
+.price-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:var(--white)}
+.price-tabs button[aria-selected="true"] span{color:rgba(255,255,255,0.82)}
+.price-tabs button:focus-visible,.plan-more:focus-visible,.plan-cta:focus-visible{outline:2px solid var(--charcoal);outline-offset:3px}
+.price-panel{scroll-margin-top:230px;margin-top:2.5rem}
+.js-tabs .price-panel{margin-top:0}
+.js-tabs .price-panel[hidden]{display:none}
+.js-tabs .price-panel:not([hidden]){animation:popFade 0.25s ease}
+.panel-desc{font-size:0.95rem;line-height:1.7;color:var(--text-body);max-width:760px;margin-bottom:1.5rem}
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.plan-two{grid-template-columns:repeat(2,1fr)}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--bdr-stone);border-radius:6px;padding:1.7rem 1.4rem 1.4rem}
+.plan-top{background:var(--charcoal);border-color:var(--charcoal);color:var(--white)}
+.plan-flag{position:absolute;top:-0.7rem;left:1.4rem;background:var(--red);color:var(--white);font-size:0.68rem;font-weight:600;padding:0.25rem 0.7rem;border-radius:3px}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.04em}
+.plan-price{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;color:var(--red);margin-top:0.5rem}
+.plan-price span{font-size:1.2rem}
+.plan-top .plan-price{color:var(--white)}
+.plan-term{font-size:0.82rem;margin-top:0.3rem;color:var(--text-body)}
+.plan-top .plan-term{color:rgba(255,255,255,0.8)}
+.plan-key{font-size:0.9rem;line-height:1.5;margin:1.1rem 0 1.3rem;padding-top:1.1rem;border-top:1px solid var(--bdr-stone);flex:1}
+.plan-top .plan-key{border-color:rgba(255,255,255,0.18)}
+.plan-more,.plan-cta{
+  display:block;width:100%;text-align:center;cursor:pointer;font:600 0.85rem/1.2 'Poppins',sans-serif;padding:0.8rem 1rem;border-radius:4px;
+  border:1px solid var(--charcoal);background:transparent;color:var(--charcoal);transition:background 0.2s,color 0.2s;
+}
+.plan-more:hover{background:var(--charcoal);color:var(--white)}
+.plan-top .plan-more{border-color:rgba(255,255,255,0.6);color:var(--white)}
+.plan-top .plan-more:hover{background:var(--white);color:var(--charcoal)}
+.plan-cta{background:var(--red);border-color:var(--red);color:var(--white)}
+.plan-cta:hover{background:#6f1414}
+.plan-more{display:none}
+.js-tabs .plan-more{display:block}
+.js-tabs .plan .plan-full{display:none}
+.panel-terms{font-size:0.88rem;line-height:1.65;color:var(--text-body);max-width:820px;margin-top:1.1rem}
+.panel-terms a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.inc-box{background:var(--white);border:1px solid var(--bdr-stone);border-radius:6px;padding:1.5rem 1.7rem;margin-top:1.4rem}
+.inc-box h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.3rem;letter-spacing:0.04em;margin-bottom:0.9rem;color:var(--charcoal)}
+.inc-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 2rem}
+.inc-list li{position:relative;padding-left:1.4rem;font-size:0.88rem;line-height:1.5;color:var(--text-body)}
+.inc-list li::before{content:'✓';position:absolute;left:0;color:var(--red);font-weight:700}
+.plan-wide{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:1rem}
+.plan-wide .inc-box{margin-top:0}
+.save-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.5rem;letter-spacing:0.04em;color:var(--charcoal);margin-top:3rem;padding-top:2rem;border-top:1px solid var(--bdr-stone)}
+.save-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.save-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--bdr-stone);border-radius:6px;padding:1.4rem 1.5rem}
+.save-card h4{font-size:0.98rem;font-weight:600;color:var(--charcoal)}
+.save-card p{flex:1;font-size:0.88rem;line-height:1.6;color:var(--text-body);margin:0.45rem 0 0.9rem}
+.save-card a{align-self:flex-start;font-size:0.88rem;font-weight:600;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.plan-pop{
+  position:fixed;inset:0;margin:auto;width:min(620px,calc(100vw - 2rem));max-width:none;height:fit-content;max-height:calc(100vh - 2rem);overflow-y:auto;
+  padding:2.2rem 2.4rem;border:0;border-radius:10px;background:var(--white);color:var(--charcoal);box-shadow:0 30px 90px rgba(0,0,0,0.5);
+}
+.plan-pop[open]{animation:popIn 0.22s ease}
+.plan-pop::backdrop{background:rgba(0,0,0,0.62)}
+.plan-pop .plan-name{font-size:2rem;padding-right:3rem}
+.plan-pop .plan-price{color:var(--red)}
+.plan-pop .plan-term{color:var(--text-body)}
+.plan-pop h4{font-size:0.95rem;font-weight:600;margin:1.5rem 0 0.8rem}
+.plan-pop p{font-size:0.88rem;line-height:1.65;color:var(--text-body)}
+.plan-pop .plan-cta{margin-top:1.6rem}
+.plan-pop .team-pop-close{background:var(--offwhite);color:var(--charcoal);border-color:var(--bdr-stone)}
+.plan-pop .team-pop-close:hover{background:var(--red);color:var(--white)}
+@media(max-width:1000px){.plan-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem 1rem}}
+@media(max-width:760px){
+  .plan-wide,.save-grid{grid-template-columns:1fr}
+  .js-tabs .price-tabs{grid-template-columns:1fr;gap:0.55rem}
+  .price-tabs button{padding:0.8rem 1.1rem}
+}
+@media(max-width:580px){
+  .plan{padding:1.4rem 1.1rem 1.1rem}
+  .plan-flag{left:1.1rem}
+  .plan-two{grid-template-columns:1fr}
+  .plan-price{font-size:2.5rem}
+  .inc-list{grid-template-columns:1fr}
+  .plan-pop{padding:1.8rem 1.4rem}
+}
+@media(prefers-reduced-motion:reduce){.plan-pop[open],.js-tabs .price-panel:not([hidden]){animation:none}}
