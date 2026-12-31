@@ -1125,3 +1125,16 @@ html,body{overflow-x:clip}
 
 /* school names under team photos */
 #team .team-card .team-school{color:rgba(255,255,255,0.78);font-size:0.82rem}
+
+/* ─── MISSION CALLOUT + WHY POP-UP V10 ──────────── */
+.mission-closing.callout{margin-top:2.2rem;padding:1.1rem 1.4rem;background:#F7F2EB;border-left:3px solid var(--red);border-radius:0 8px 8px 0;color:var(--text-body);opacity:1}
+.mission-closing.callout a{color:var(--red);font-weight:700;white-space:nowrap}
+.mission-closing.callout a::after{content:' \2192'}
+.why-card{cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.why-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.14)}
+.why-pop{width:min(640px,calc(100vw - 2rem));max-height:calc(100vh - 2rem);margin:auto;padding:2.6rem 2.4rem;border:0;border-top:5px solid var(--red);border-radius:10px;background:var(--white);color:var(--text-body);overflow-y:auto}
+.why-pop::backdrop{background:rgba(0,0,0,0.68)}
+.why-pop h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.2rem;letter-spacing:0.04em;line-height:1.1;color:var(--charcoal);padding-right:2.5rem}
+.why-pop p{font-size:0.98rem;line-height:1.85;margin-top:1rem}
+.why-pop .team-pop-close{background:var(--offwhite);color:var(--charcoal);border-color:var(--bdr-stone)}
+.why-pop .team-pop-close:hover{background:var(--red);color:var(--white)}

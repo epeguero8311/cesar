@@ -129,3 +129,26 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     pop.scrollTop = 0;
   }));
 })();
+
+// ─── WHY NOT $30,000: card pop-up ──────────────────
+(function () {
+  const cards = [...document.querySelectorAll('.why-card')];
+  if (!cards.length || !window.HTMLDialogElement) return;
+  const pop = document.createElement('dialog');
+  pop.className = 'why-pop';
+  document.body.appendChild(pop);
+  cards.forEach(card => card.addEventListener('click', e => {
+    e.preventDefault();
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'team-pop-close'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
+    pop.replaceChildren(x, ...[...card.querySelectorAll('h3, p')].map(n => n.cloneNode(true)));
+    pop.setAttribute('aria-label', card.querySelector('h3').textContent);
+    document.documentElement.classList.add('pop-open');
+    pop.showModal();
+    pop.scrollTop = 0;
+  }));
+  pop.addEventListener('click', e => {
+    if (e.target === pop || e.target.closest('.team-pop-close')) pop.close();
+  });
+  pop.addEventListener('close', () => document.documentElement.classList.remove('pop-open'));
+})();
