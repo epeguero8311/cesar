@@ -841,3 +841,11 @@ html.pop-open{overflow:hidden}
   .plan-pop{padding:1.8rem 1.4rem}
 }
 @media(prefers-reduced-motion:reduce){.plan-pop[open],.js-tabs .price-panel:not([hidden]){animation:none}}
+
+.save-card p a,.plan-pop p a{display:inline;font-size:inherit;font-weight:600;color:var(--red);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.save-more{display:none;align-self:flex-start;padding:0;border:0;background:none;cursor:pointer;font:600 0.88rem/1.5 'Poppins',sans-serif;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.save-more:focus-visible{outline:2px solid var(--charcoal);outline-offset:3px}
+.js-tabs .save-more{display:inline-block}
+.js-tabs .save-card .save-full{display:none}
+.plan-pop .save-full .plan-name{margin-bottom:0.6rem}
+.plan-pop .save-full h4{margin:1.2rem 0 0.3rem}

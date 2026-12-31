@@ -110,3 +110,19 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('.team-pop-close, .plan-cta')) pop.close(); });
   pop.addEventListener('close', () => document.documentElement.classList.remove('pop-open'));
 })();
+
+// ─── PRICING: "Ways to save" pop-ups (reuse the plan pop-up) ───
+(function () {
+  const pop = document.querySelector('.plan-pop');
+  if (!pop) return;
+  document.querySelectorAll('.save-more').forEach(btn => btn.addEventListener('click', () => {
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'team-pop-close'; x.setAttribute('aria-label', 'Close'); x.textContent = '\u00d7';
+    const full = btn.parentElement.querySelector('.save-full').cloneNode(true);
+    pop.replaceChildren(x, full);
+    pop.setAttribute('aria-label', full.querySelector('.plan-name').textContent);
+    document.documentElement.classList.add('pop-open');
+    pop.showModal();
+    pop.scrollTop = 0;
+  }));
+})();
