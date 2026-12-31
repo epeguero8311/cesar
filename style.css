@@ -1109,3 +1109,19 @@ html,body{overflow-x:clip}
 /* ─── TEAM HEADING V8: scrolls normally, not pinned ─ */
 #team .team-intro{position:relative;top:auto}
 #team .team-intro::before{display:none}
+
+/* ─── GUIDES LIGHT V9 ───────────────────────────── */
+.guides-light .guide-search{border:1px solid rgba(0,0,0,0.25)}
+.guides-light .gc-grid{grid-auto-rows:auto}
+.guides-light .gc{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;background:var(--red);border:0;border-radius:8px;color:var(--white)}
+.guides-light .gc[hidden]{display:none}
+.guides-light .gc.alt{background:var(--charcoal)}
+.guides-light .gc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.22)}
+.guides-light .gc:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.guides-light .gc-type{display:block;color:rgba(255,255,255,0.82)}
+.guides-light .gc-rates{min-height:0;align-self:start;margin-top:0.6rem;padding-top:0.6rem;border-top-color:rgba(255,255,255,0.28)}
+.guides-light .gc-rates div,.guides-light .gc-rates small{color:rgba(255,255,255,0.82)}
+.guides-light .gc-rates strong{color:var(--white)}
+
+/* school names under team photos */
+#team .team-card .team-school{color:rgba(255,255,255,0.78);font-size:0.82rem}
