@@ -1175,3 +1175,17 @@ html,body{overflow-x:clip}
 
 /* WHY-$30K RED PHRASE V16 */
 .why-lead .why-red{color:var(--red)}
+
+/* FOOTER QUOTE BAND V17 */
+.site-foot .foot-grid{grid-template-columns:1.5fr 1fr 1fr 1.3fr;row-gap:2.6rem;align-items:start}
+.site-foot .foot-brand{display:contents}
+.site-foot .foot-brand p{grid-column:1/-1;order:-1;width:100%;max-width:none;margin:0;padding:0 0 2.4rem;text-align:center;text-wrap:balance;font-family:Poppins,sans-serif;font-style:normal;font-weight:300;font-size:1.45rem;line-height:1.6;color:#fff;border-bottom:1px solid rgba(255,255,255,0.2)}
+.site-foot .foot-brand .foot-cite{display:block;margin-top:0.9rem;font-weight:600;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.65)}
+.site-foot .foot-brand img{width:290px;max-width:100%;margin:-2.4rem 0;justify-self:center;align-self:center}
+@media(max-width:900px){
+  .site-foot .foot-grid{grid-template-columns:1fr 1fr;row-gap:2.2rem}
+  .site-foot .foot-brand img{grid-column:1/-1;width:250px;margin:-1.8rem 0}
+}
+@media(max-width:600px){
+  .site-foot .foot-brand p{font-size:1.1rem;padding-bottom:1.9rem}
+}
