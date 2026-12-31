@@ -1153,3 +1153,9 @@ html,body{overflow-x:clip}
 #team .team-card .team-school{color:rgba(255,255,255,0.28);font-size:0.77rem}
 #team .team-school,.team-pop-body .team-school{text-wrap:balance}
 .team-field{display:block;margin-top:0.2rem;letter-spacing:0.08em;text-wrap:balance}
+
+/* ─── POP-UP CLOSE BUTTON CLEARS SCROLLBAR V14 ──── */
+.team-pop-close{right:2rem}
+.team-pop,.team-pop-body,.plan-pop,.why-pop{scrollbar-width:thin}
+.team-pop,.team-pop-body{scrollbar-color:#6b5a5a #1c1717}
+.plan-pop,.why-pop{scrollbar-color:#b9b2ab transparent}
