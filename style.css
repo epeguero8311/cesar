@@ -703,22 +703,21 @@ footer{
 .price-note{font-size:0.85rem;text-align:center;margin-top:1.4rem;color:var(--text-muted)}
 .pkg.featured .price-term{color:#fff}
 @media(min-width:901px) and (min-height:560px){
-  #team{padding:5.6rem 0 3rem}
-  .team-intro{max-width:none}
+  /* the whole black section is the page: heading stays pinned, cards scroll beneath it */
+  html,body{overflow-x:clip} /* "clip" lets position:sticky work; "hidden" breaks it */
+  #team{overflow:visible;padding:3rem 0 5rem}
+  #team::before{display:none}
+  .team-intro{position:sticky;top:68px;z-index:3;max-width:none;padding:1.8rem 0 1.2rem}
+  .team-intro::before{
+    content:'';position:absolute;z-index:-1;top:0;bottom:-1.8rem;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+    background:linear-gradient(var(--charcoal) calc(100% - 1.8rem),transparent);
+  }
   .team-intro .section-title{font-size:clamp(2rem,3vw,2.7rem)}
+  .team-grid{margin-top:2.2rem}
+  .team-card:last-child:nth-child(3n+1){grid-column:2} /* center a lone last card */
   .team-grid .team-photo{aspect-ratio:5/4;min-height:0}
   .team-grid .team-headshot{object-position:center 30%}
   .team-grid .team-headshot.face-top{object-position:center 8%}
-  .team-grid{
-    margin-top:1.6rem;height:clamp(400px,calc(100vh - 270px),760px);
-    grid-auto-rows:max-content;
-    overflow-y:auto;padding:1.4rem 1.4rem 2.4rem;
-    border:1px solid rgba(255,255,255,0.12);border-radius:6px;background:rgba(0,0,0,0.22);
-    scrollbar-width:thin;scrollbar-color:var(--red) transparent;
-    -webkit-mask-image:linear-gradient(#000 calc(100% - 2rem),rgba(0,0,0,0.35));
-    mask-image:linear-gradient(#000 calc(100% - 2rem),rgba(0,0,0,0.35));
-  }
-  .team-grid:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
   .team-grid .team-card.reveal{opacity:1;transform:none;transition-delay:0s}
   .team-grid .team-card.reveal:hover{transform:translateY(-4px)}
 }
