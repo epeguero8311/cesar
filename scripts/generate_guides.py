@@ -99,6 +99,8 @@ def build_section(label, s, school_name):
 
 
 def mentor_block(text):
+    if text.startswith('Full Axis ') and not text.startswith('Full Axis College'):
+        return ''  # no mentor lines
     if 'does not have' in text:
         who = 'a first-year' if 'first-year mentor' in text else 'a transfer'
         return f'<p class="mentor-note">We don\'t have {who} mentor from this school yet. We\'ll match you with our closest one.</p>'
