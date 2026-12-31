@@ -1147,3 +1147,9 @@ html,body{overflow-x:clip}
 /* ─── FOOTER SPACING V12 ─────────── */
 .foot-brand img{margin-bottom:-1.85rem}
 .foot-brand p{position:relative}
+
+/* ─── TEAM CARD TEXT V13 ────────────────────────── */
+#team .team-grid{align-items:stretch}
+#team .team-card .team-school{color:rgba(255,255,255,0.28);font-size:0.77rem}
+#team .team-school,.team-pop-body .team-school{text-wrap:balance}
+.team-field{display:block;margin-top:0.2rem;letter-spacing:0.08em;text-wrap:balance}
