@@ -1143,3 +1143,7 @@ html,body{overflow-x:clip}
 .tb-section.guides-light{background:#E4DDD4}
 .guides-light .guide-search,.guides-light .guide-filters button[aria-pressed="false"]{background:var(--white)}
 .guides-light .guides-count,.guides-light .guide-shown{color:#55504B}
+
+/* ─── FOOTER SPACING V12 ─────────── */
+.foot-brand img{margin-bottom:-1.85rem}
+.foot-brand p{position:relative}
