@@ -1105,3 +1105,7 @@ html,body{overflow-x:clip}
 .why-card:nth-child(2) summary,.why-card:nth-child(3) summary{color:#F0B4AE}
 .why-card:nth-child(2) summary:focus-visible,.why-card:nth-child(3) summary:focus-visible{outline-color:#fff}
 @media(max-width:800px){.why-card:nth-child(3){background:var(--white);border-color:#E8DFD3;border-top-color:var(--red)}.why-card:nth-child(3) h3{color:var(--charcoal)}.why-card:nth-child(3) p{color:var(--text-body)}.why-card:nth-child(3) summary{color:var(--red)}.why-card:nth-child(4){background:var(--charcoal);border-color:var(--charcoal)}.why-card:nth-child(4) h3{color:#fff}.why-card:nth-child(4) p{color:rgba(255,255,255,0.84)}.why-card:nth-child(4) summary{color:#F0B4AE}}
+
+/* ─── TEAM HEADING V8: scrolls normally, not pinned ─ */
+#team .team-intro{position:relative;top:auto}
+#team .team-intro::before{display:none}
