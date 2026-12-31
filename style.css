@@ -972,3 +972,90 @@ footer.site-foot{display:block;text-align:left;padding:3.6rem 2.5rem 2rem;color:
 .verify p{font-size:0.9rem;line-height:1.75;color:var(--text-body);margin-top:0.5rem}
 @media(max-width:900px){.gc-grid{grid-template-columns:repeat(2,1fr)}.fx-steps,.fellow{grid-template-columns:1fr}}
 @media(max-width:580px){.gc-grid{grid-template-columns:1fr;gap:0.7rem}.gc{padding:0.9rem 1rem}.gc h3{font-size:1.25rem}.gc-rates{margin-top:0.6rem;padding-top:0.6rem}.gc-rates strong{font-size:1.2rem}.fx{padding:4.5rem 0}.fx .plan-grid.one{grid-template-columns:1fr}.fellow-card,.fellow-more{padding:1.5rem}}
+
+/* ─── POLISH V3 ─────────────────────────────────── */
+/* team heading stays pinned at every screen size */
+html,body{overflow-x:clip}
+#team{overflow:visible}
+#team::before{display:none}
+#team .team-intro{position:sticky;top:68px;z-index:3;max-width:none;padding:1.4rem 0 1rem}
+#team .team-intro::before{content:'';position:absolute;z-index:-1;top:0;bottom:-1.8rem;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;background:linear-gradient(var(--charcoal) calc(100% - 1.8rem),transparent)}
+@media(max-width:900px){#team{padding:2rem 0 4rem}#team .team-intro .section-title{font-size:1.9rem}}
+
+#team .team-card.reveal{opacity:1;transform:none;transition-delay:0s}
+
+/* college guides: white cards on charcoal */
+.tb-section.guides-dark{background:var(--charcoal);color:var(--white)}
+.guides-dark .section-title{color:var(--white)}
+.guides-dark .section-label{color:var(--silver)}
+.guides-dark .guides-count,.guides-dark .guide-shown{color:rgba(255,255,255,0.72)}
+.guides-dark .guide-none{color:var(--white)}
+.guides-dark .guide-search{border-color:var(--white)}
+.guides-dark .guide-filters button{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.35)}
+.guides-dark .guide-filters button:hover{border-color:var(--white)}
+.guides-dark .guide-filters button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.guides-dark .guide-filters button:focus-visible,.guides-dark .gc:focus-visible{outline-color:var(--white)}
+.guides-dark .gc{border:0;border-top:5px solid var(--red)}
+.guides-dark .gc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,0.45)}
+
+/* fellowship: red ticket + four steps */
+.ticket{display:grid;grid-template-columns:minmax(0,340px) 1fr;margin-top:2.4rem;border-radius:12px;overflow:hidden;background:var(--white);box-shadow:0 18px 50px rgba(0,0,0,0.09)}
+.ticket-price{background:var(--red);color:var(--white);padding:2.6rem 2.2rem;display:flex;flex-direction:column;justify-content:center}
+.ticket-price h3,.ticket-body h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.5rem;letter-spacing:0.05em}
+.ticket-price strong{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:7rem;line-height:1;margin:0.4rem 0}
+.ticket-price p{font-size:0.95rem;line-height:1.6;color:rgba(255,255,255,0.9)}
+.ticket-body{padding:2.4rem 2.6rem}
+.ticket-body ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-top:0.8rem}
+.ticket-body li{font-size:0.9rem;line-height:1.55;padding:0.85rem 0;border-top:1px solid var(--bdr-stone)}
+.ticket-body li strong{display:block;color:var(--red)}
+.path-title{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.9rem;letter-spacing:0.04em;color:var(--charcoal);margin-top:3.5rem}
+.path{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:1.6rem}
+.path li{counter-increment:p;position:relative;padding-top:3.6rem}
+.path li::before{content:counter(p);position:absolute;top:0;left:0;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--charcoal);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700}
+.path li:not(:last-child)::after{content:'';position:absolute;top:1.25rem;left:3.1rem;right:-1rem;height:2px;background:rgba(0,0,0,0.14)}
+.path h4{font-size:1rem;font-weight:600;color:var(--charcoal)}
+.path p{font-size:0.88rem;line-height:1.65;color:var(--text-body);margin-top:0.35rem}
+
+/* fellowship pricing on charcoal */
+.fx.price-dark{background:var(--charcoal);color:var(--white)}
+.price-dark .section-title,.price-dark .verify h3{color:var(--white)}
+.price-dark .section-label{color:var(--silver)}
+.price-dark .fx-lead,.price-dark .panel-desc,.price-dark .panel-terms,.price-dark .verify p{color:rgba(255,255,255,0.82)}
+.price-dark .verify{border-color:rgba(255,255,255,0.2)}
+.price-dark .price-tabs button{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.3)}
+.price-dark .price-tabs button span{color:rgba(255,255,255,0.7)}
+.price-dark .price-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red)}
+.price-dark .price-tabs button:focus-visible{outline-color:var(--white)}
+.price-dark .plan,.price-dark .receipt{background:var(--white);color:var(--charcoal);border:0}
+.price-dark .plan-top{background:var(--red);color:var(--white)}
+.price-dark .plan-top .plan-flag{display:none}
+.price-dark .plan-top .plan-key{border-color:rgba(255,255,255,0.3)}
+@media(max-width:900px){.ticket{grid-template-columns:1fr}.path{grid-template-columns:1fr;gap:1.4rem}.path li{padding:0 0 0 3.6rem}.path li:not(:last-child)::after{display:none}}
+@media(max-width:580px){.ticket-body{padding:1.6rem 1.4rem}.ticket-body ul{grid-template-columns:1fr}.ticket-price{padding:2rem 1.4rem}.ticket-price strong{font-size:5.5rem}}
+
+/* ─── MISSION V4 ────────────────────────────────── */
+.partner-card{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;margin-top:3.5rem;background:var(--charcoal);color:var(--white);border-radius:12px;padding:2.6rem}
+.partner-card h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.4rem;letter-spacing:0.04em;line-height:1.1}
+.partner-card>div>p{font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,0.86);margin-top:0.7rem}
+.partner-go{display:block;text-align:center;background:var(--red);color:var(--white);font-weight:600;font-size:0.95rem;padding:0.95rem 1.2rem;border-radius:6px;text-decoration:none}
+.partner-go:hover{background:#a22222}
+.partner-mail{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:0.8rem;padding:0.7rem 0.9rem;border:1px solid rgba(255,255,255,0.22);border-radius:6px}
+.partner-mail span{font-size:0.92rem;overflow-wrap:anywhere;user-select:all}
+.partner-mail button{font:600 0.8rem 'Poppins',sans-serif;cursor:pointer;background:var(--white);color:var(--charcoal);border:0;border-radius:4px;padding:0.45rem 0.8rem}
+.partner-go:focus-visible,.partner-mail button:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.big-line{text-align:center;max-width:860px;margin:4.5rem auto 0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(1.9rem,3.6vw,3rem);letter-spacing:0.03em;line-height:1.18;color:var(--charcoal)}
+.big-line::before{content:'';display:block;width:56px;height:3px;background:var(--red);margin:0 auto 1.6rem}
+.big-line span{display:block;color:var(--red);margin-top:0.5rem}
+.join{text-align:center;position:relative;z-index:1;color:var(--white)}
+.join .apply-title{margin-top:0}
+.join .cta-lead{margin-left:auto;margin-right:auto;max-width:560px}
+.join ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+.join li{background:var(--white);color:var(--charcoal);border-radius:10px;padding:2rem 1.4rem;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.04em;line-height:1.2;display:flex;align-items:center;justify-content:center}
+.join .cta-btn{margin-top:2.4rem}
+.why-row{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:3rem;padding:2.8rem 0;border-top:1px solid rgba(0,0,0,0.12)}
+.section-title+.why-row{margin-top:2.6rem}
+.why-row h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;letter-spacing:0.04em;line-height:1.15;color:var(--red)}
+.why-row p{font-size:0.98rem;line-height:1.85;color:var(--text-body);max-width:680px}
+.why-row p+p{margin-top:1.1rem}
+.why-compare.tb-compare{margin:0 0 2.8rem}
+@media(max-width:800px){.partner-card,.why-row,.join ul{grid-template-columns:1fr}.partner-card{padding:1.8rem 1.4rem;gap:1.6rem}.why-row{gap:1rem;padding:2rem 0}}
