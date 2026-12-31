@@ -90,8 +90,11 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   show(tabs[0]);
   fromHash(true);
   window.addEventListener('hashchange', () => fromHash(true));
-  // clicking the same in-page link again doesn't change the hash, so catch that click too
-  document.querySelectorAll('.price-panel a[href^="#"]').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) fromHash(true); }));
+  // clicking a link to the section already in the address bar doesn't change the hash, so catch that click too
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]');
+    if (a && a.hash === location.hash && a.pathname === location.pathname) fromHash(true);
+  });
 
   if (!window.HTMLDialogElement) return;
   const pop = document.createElement('dialog');

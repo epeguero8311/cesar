@@ -849,3 +849,48 @@ html.pop-open{overflow:hidden}
 .js-tabs .save-card .save-full{display:none}
 .plan-pop .save-full .plan-name{margin-bottom:0.6rem}
 .plan-pop .save-full h4{margin:1.2rem 0 0.3rem}
+
+/* ─── CLOSING SECTION ──────────────────────────── */
+.cta-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:5.5rem;align-items:center;position:relative;z-index:1;color:var(--white)}
+.cta-grid .apply-title{font-size:clamp(3rem,5.4vw,4.9rem);line-height:0.98;margin-top:0}
+.cta-lead{font-size:1.05rem;line-height:1.7;color:rgba(255,255,255,0.92);max-width:440px;margin-top:1.3rem}
+.cta-btn{
+  display:inline-block;margin-top:1.8rem;padding:1.1rem 2rem;border-radius:4px;background:var(--white);color:var(--red);
+  font-size:1rem;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,0.28);transition:transform 0.2s,box-shadow 0.2s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,0.36)}
+.cta-btn:focus-visible,.cta-ask a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+.cta-fine{font-size:0.84rem;color:rgba(255,255,255,0.78);margin-top:1rem}
+.cta-next{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:0.04em;margin-bottom:1.3rem}
+.cta-steps{list-style:none;counter-reset:s}
+.cta-steps li{counter-increment:s;position:relative;padding:0 0 1.7rem 3.6rem}
+.cta-steps li::before{
+  content:counter(s);position:absolute;left:0;top:0;width:2.3rem;height:2.3rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--white);color:var(--red);font-weight:700;font-size:0.95rem;
+}
+.cta-steps li:not(:last-child)::after{content:'';position:absolute;left:1.15rem;top:2.3rem;bottom:0;width:1px;background:rgba(255,255,255,0.4)}
+.cta-steps strong{display:block;font-size:1.05rem;font-weight:600;line-height:1.4}
+.cta-steps span{display:block;font-size:0.92rem;line-height:1.6;color:rgba(255,255,255,0.86);margin-top:0.15rem}
+.cta-ask{font-size:0.9rem;line-height:1.65;color:rgba(255,255,255,0.86)}
+.cta-ask a{color:var(--white);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.cta-grid{grid-template-columns:1fr;gap:3.2rem}}
+@media(max-width:580px){.cta-btn{display:block;text-align:center;padding:1.1rem 1rem}}
+
+/* ─── SITE FOOTER ──────────────────────────────── */
+footer.site-foot{display:block;text-align:left;padding:3.6rem 2.5rem 2rem;color:var(--white)}
+.foot-grid{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.7fr 1fr 1fr 1.3fr;gap:2.5rem}
+.foot-grid h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:0.04em;margin-bottom:0.7rem}
+.foot-grid>div>a{display:block;width:fit-content;padding:0.3rem 0;font-size:0.92rem;color:rgba(255,255,255,0.86);text-decoration:none}
+.foot-grid>div>a:hover{color:var(--white);text-decoration:underline;text-underline-offset:4px}
+.foot-grid a:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.foot-brand img{display:block;width:150px;height:auto;margin:-1.1rem 0 -0.6rem -0.4rem}
+.foot-brand p{font-size:0.98rem;line-height:1.6;color:rgba(255,255,255,0.92);max-width:250px;margin:0.9rem 0 1.2rem}
+.foot-grid>div>a.foot-cta{padding:0.7rem 1.15rem;border:1px solid rgba(255,255,255,0.65);border-radius:4px;font-size:0.88rem;font-weight:600;color:var(--white);transition:background 0.2s,color 0.2s}
+.foot-grid>div>a.foot-cta:hover{background:var(--white);color:var(--red);text-decoration:none}
+.site-foot .ft-social{margin-top:1rem;gap:0.7rem;justify-content:flex-start}
+.foot-base{max-width:1060px;margin:2.6rem auto 0;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,0.2);display:flex;justify-content:space-between;gap:0.6rem 2rem;flex-wrap:wrap}
+.foot-base p{font-size:0.8rem;line-height:1.6;color:rgba(255,255,255,0.75)}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:2.2rem 1.5rem}.foot-brand{grid-column:1/-1}}
+@media(max-width:580px){footer.site-foot{padding:3rem 1.5rem 1.8rem}.foot-grid>div:last-child{grid-column:1/-1}}
+/* stacked tabs are taller on phones: keep them clear of the header when a link opens one */
+@media(max-width:760px){.js-tabs .price-panel{scroll-margin-top:330px}}
