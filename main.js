@@ -26,3 +26,33 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 })();
+
+(function () {
+  const cards = document.querySelectorAll('.team-card');
+  if (!cards.length || !window.HTMLDialogElement) return;
+  document.documentElement.classList.add('js-pop');
+  const pop = document.createElement('dialog');
+  pop.className = 'team-pop';
+  pop.innerHTML = '<button type="button" class="team-pop-close" aria-label="Close">&times;</button><div class="team-pop-photo"></div><div class="team-pop-body" tabindex="-1"></div>';
+  document.body.appendChild(pop);
+  const photo = pop.querySelector('.team-pop-photo');
+  const body = pop.querySelector('.team-pop-body');
+  function open(card) {
+    photo.replaceChildren(...[...card.querySelector('.team-photo').children].map(n => n.cloneNode(true)));
+    body.replaceChildren(...[...card.querySelectorAll('.team-name,.team-role,.team-school,.team-bio')].map(n => n.cloneNode(true)));
+    pop.setAttribute('aria-label', card.querySelector('.team-name').textContent.trim());
+    document.documentElement.classList.add('pop-open');
+    pop.showModal();
+    body.scrollTop = 0;
+    pop.scrollTop = 0;
+  }
+  cards.forEach(card => card.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    e.preventDefault();
+    open(card);
+  }));
+  pop.addEventListener('click', e => {
+    if (e.target === pop || e.target.closest('.team-pop-close')) pop.close();
+  });
+  pop.addEventListener('close', () => document.documentElement.classList.remove('pop-open'));
+})();
