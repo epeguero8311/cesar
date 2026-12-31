@@ -899,3 +899,7 @@ footer.site-foot{display:block;text-align:left;padding:3.6rem 2.5rem 2rem;color:
 .cta-fine{color:rgba(255,255,255,0.62)}
 .foot-brand img{width:205px;margin:-1.5rem 0 -0.8rem -0.55rem}
 .foot-brand p{font-weight:300;font-size:0.92rem;line-height:1.75;color:rgba(255,255,255,0.68);max-width:270px}
+.foot-brand{width:290px;text-align:center}
+.foot-brand img,.foot-brand p{margin-left:auto;margin-right:auto}
+.foot-grid>div>a.foot-cta{margin-left:auto;margin-right:auto}
+@media(max-width:900px){.foot-brand{width:100%}}
