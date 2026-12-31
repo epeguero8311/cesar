@@ -1140,7 +1140,7 @@ html,body{overflow-x:clip}
 .why-pop .team-pop-close:hover{background:var(--red);color:var(--white)}
 
 /* ─── GUIDES STONE BACKGROUND V11 ───────────────── */
-.tb-section.guides-light{background:#E2E2E2}
+.tb-section.guides-light{background:#F0F0F0}
 .guides-light .guide-search,.guides-light .guide-filters button[aria-pressed="false"]{background:var(--white)}
 .guides-light .guides-count,.guides-light .guide-shown{color:#505050}
 
