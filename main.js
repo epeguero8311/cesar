@@ -152,3 +152,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   });
   pop.addEventListener('close', () => document.documentElement.classList.remove('pop-open'));
 })();
+
+// Footer copyright year
+document.querySelectorAll(".foot-year").forEach(function(e){e.textContent=Math.max(2027,new Date().getFullYear())});
