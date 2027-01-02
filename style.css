@@ -1189,3 +1189,17 @@ html,body{overflow-x:clip}
 @media(max-width:600px){
   .site-foot .foot-brand p{font-size:1.1rem;padding-bottom:1.9rem}
 }
+
+/* FOOTER SMALL SCREENS V18 */
+@media(max-width:900px){
+  .site-foot .foot-grid{grid-template-columns:repeat(3,1fr);max-width:640px;column-gap:1rem;text-align:center}
+  .site-foot .foot-brand img{grid-column:1/-1}
+  .site-foot .foot-grid>div>a{margin-left:auto;margin-right:auto}
+  .site-foot .ft-social{justify-content:center;flex-wrap:wrap}
+  .site-foot .foot-base{justify-content:center;text-align:center}
+}
+@media(max-width:700px){
+  .site-foot .foot-grid{grid-template-columns:1fr 1fr}
+  .site-foot .foot-grid>div:last-child{grid-column:1/-1}
+  .site-foot .foot-grid>div>a{white-space:nowrap}
+}
